@@ -1,0 +1,60 @@
+{
+ "single": {
+  "n_trials": 320,
+  "repeats": 5,
+  "e2e_median_ms": 289.5,
+  "e2e_mean_ms": 533.5,
+  "rep_medians_ms": [
+   288.2,
+   290.1,
+   304.6,
+   287.8,
+   287.8
+  ],
+  "rep_median_mean_ms": 291.7,
+  "rep_median_std_ms": 7.3,
+  "route_median_ms": 64.1,
+  "answer_median_ms": 224.0,
+  "exact": 255,
+  "route": 320
+ },
+ "avg": {
+  "n_trials": 320,
+  "repeats": 5,
+  "e2e_median_ms": 288.7,
+  "e2e_mean_ms": 537.8,
+  "rep_medians_ms": [
+   288.6,
+   289.9,
+   290.8,
+   288.0,
+   285.7
+  ],
+  "rep_median_mean_ms": 288.6,
+  "rep_median_std_ms": 1.9,
+  "route_median_ms": 64.1,
+  "answer_median_ms": 223.4,
+  "exact": 255,
+  "route": 320
+ },
+ "multi": {
+  "n_trials": 320,
+  "repeats": 5,
+  "e2e_median_ms": 287.5,
+  "e2e_mean_ms": 535.5,
+  "rep_medians_ms": [
+   286.6,
+   287.9,
+   287.4,
+   288.7,
+   287.1
+  ],
+  "rep_median_mean_ms": 287.5,
+  "rep_median_std_ms": 0.8,
+  "route_median_ms": 63.8,
+  "answer_median_ms": 223.3,
+  "exact": 255,
+  "route": 320
+ },
+ "n_paraphrases": 10
+}

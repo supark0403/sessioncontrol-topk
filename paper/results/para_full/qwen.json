@@ -1,0 +1,35 @@
+{
+ "single": {
+  "n": 2560,
+  "key_recall_at1": 89.7,
+  "key_hit8": 96.9,
+  "final_route": 88.9,
+  "exact": 32.7,
+  "e2e_median_ms": 326.4,
+  "e2e_mean_ms": 911.7,
+  "route_median_ms": 46.7,
+  "answer_median_ms": 275.4
+ },
+ "avg": {
+  "n": 2560,
+  "key_recall_at1": 98.2,
+  "key_hit8": 99.8,
+  "final_route": 88.9,
+  "exact": 32.7,
+  "e2e_median_ms": 333.4,
+  "e2e_mean_ms": 911.9,
+  "route_median_ms": 46.7,
+  "answer_median_ms": 287.8
+ },
+ "multi": {
+  "n": 2560,
+  "key_recall_at1": 99.1,
+  "key_hit8": 99.9,
+  "final_route": 88.9,
+  "exact": 32.7,
+  "e2e_median_ms": 332.7,
+  "e2e_mean_ms": 910.7,
+  "route_median_ms": 46.9,
+  "answer_median_ms": 281.1
+ }
+}

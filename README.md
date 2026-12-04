@@ -3,144 +3,83 @@
 Key-scored **top-k routing** for independent session memories of the kind used in
 [SessionControl](https://github.com/juliemasters/SessionControl).
 
-The original method scores **every** stored session at query time
-(`Σ‖ΔW·k‖² / Σ‖ΔW‖²` over the whole bank). This repository adds one small
-activation key per session, so routing compares keys first and only scores the
-top-k candidates.
+Each conversation session is stored as its own low-rank weight patch (ΔW, fitted with
+a null-space constraint as in AlphaEdit) plus one activation key. At query time the
+router compares keys first and evaluates the ΔW response score only for the top-k
+candidates. Memory capacity therefore grows with storage, while routing cost stays
+near-flat in the number of stored sessions.
 
-## Results (512-session bank, 2 runs pooled)
+## Results
 
-| Arm | Exact | Token F1 | Total time |
-| --- | --- | --- | --- |
-| Full scan (original method) | 7/8 | 0.9327 | 1332 ms |
-| Matched RAG | 7/8 | 0.9886 | 1186 ms |
-| **top-k, k=1** | 7/8 | 0.9327 | **314 ms** |
-| **top-k, k=8** | 7/8 | 0.9327 | **337 ms** |
-| top-k, k=128 | 7/8 | 0.9327 | 566 ms |
+512-session bank, 64 questions, 5 runs, mean of per-run medians.
 
-Routing cost alone (preloaded, 512 sessions): **536 ms → 51 ms** at k=8.
-TTFT with preloaded factors: full scan 505 ms, RAG 1000 ms, top-k k=8 **117 ms**.
+| Model | Full ΔW | Top-k (k = 8) | RAG\* | Speedup |
+|---|---|---|---|---|
+| Llama-3.1-8B-Instruct | 943 ms | 270 ms | 1092 ms | 3.49× |
+| Qwen2.5-7B-Instruct | 1032 ms | 290 ms | 945 ms | 3.56× |
+| Mistral-7B-Instruct-v0.3 | 964 ms | 291 ms | 1170 ms | 3.31× |
+| GPT-J-6B | 936 ms | 268 ms | 510 ms | 3.49× |
 
-Fitting the sweep gives `T(k) ≈ 322 + 1.92k ms` (R² = 0.997): the intercept is
-answer generation plus the key scan, and k only adds the per-candidate score.
+Scaling, N = 8, 16, 32, 64, 128, 256, 512 (5 runs each, RAG\* measured at every N):
 
-## What the key is
+- Full ΔW: 200–330 ms up to N = 64 → 936–1032 ms at N = 512 (2.9–3.2×)
+- Top-k (k = 8): 214–291 ms
+- RAG\*: 510–1170 ms (±4%)
 
-Per session, the last-token activation at layers 13/14/15 `mlp.down_proj` input,
-43,008-dim, fp32, 169.6 KiB. 512 keys = 84.8 MiB. It is the same activation the
-original folds into ΔW via `one_key_factors`.
+Accuracy (identical across runs): exact 57/51/44/52; routing 64/64/63/55 (Full ΔW),
+64/64/63/56 (Top-k); RAG\* routing 64/64/64/64, exact 61/64/52/62.
 
-Cost: 44.7 ms to capture, 0.5 ms to save, **0.33 %** write overhead, 23.1 s to
-build all 512. Break-even is **48 queries** against the bank.
+Paraphrase indexing — 4 sets × 10-fold leave-one-out, 10 paraphrases per session,
+recall@1 (%):
 
-## Scope and caveats
+| Model | Original | Average | Multi-Key |
+|---|---|---|---|
+| Llama-3.1-8B-Instruct | 91.6 | 98.8 | 99.2 |
+| Qwen2.5-7B-Instruct | 89.7 | 98.2 | 99.1 |
+| Mistral-7B-Instruct-v0.3 | 88.7 | 96.1 | 99.5 |
+| GPT-J-6B | 93.8 | 99.0 | 99.6 |
 
-- **Routing uses the literal write-time question**, the same protocol as the
-  original. `recall@1 = 1.00` is therefore by construction, not a
-  generalization result. Paraphrase robustness is untested.
-- Local reproduction, not the original machine: **bf16** instead of fp32,
-  **2×16 GB layer-sharded** instead of a single 48 GB card.
-- The 8-question panel is **reconstructed** from published aggregates; only the
-  aggregates match, 7 question identities are unverified.
-- Totals include disk streaming. Do not line 1332 ms up against the original's
-  903 ms — the I/O conditions differ.
-- Legacy dense deltas are not distributed upstream, so compact-vs-dense
-  equivalence could not be verified.
-- KV full-prefix comparison is below the original: 2/8 exact at N=8 (original
-  6/8) under bf16, 0/8 at N=16, OOM at N=32.
+Average Key stores one centroid per session (1× key storage); Multi-Key stores all ten
+(10× key storage). Measured end to end on the same 2,560 queries per model, this gain
+stays in retrieval: the final routing accuracy after ΔW re-ranking (90.2 / 88.9 / 84.0 /
+67.0%) and answer exact match (58.1 / 32.7 / 40.0 / 55.2%) are identical across key
+modes, because the correct session already lies in the top-8 candidates for 92.3–99.9%
+of queries. Median E2E varies by at most 7 ms across modes.
 
-## Layout
+## What is in this repository
 
 ```
-exp/        our scripts (the original code/ is never modified)
-results/    JSON behind every number above
+paper/      final code and results behind the poster and thesis
+exp/        reproduction of the 512-session bank (writes, factors, keys)
+results/    bank artifacts (local-512) and key/KV overhead measurements
+legacy/     earlier analysis excluded from the paper (k-sweep, 8-question panel,
+            TTFT and route-only microbenchmarks, old top-k variants)
 ```
 
-Shipped vs generated:
-
-- **448 extractive sessions** are not stored. `build_extractive.py` regenerates
-  them deterministically from the corpus, so the output is reproducible but not
-  vendored.
-- **The 8-question panel** is rebuilt by `build_panel.py`, which needs
-  `exp/hist_memory_scaling.json` — that file **is** included (our 64-question
-  measurement used to pick the subset). The chosen ids are recorded in
-  `results/local-512/evaluation.json` under `panel_ids`.
-- **The benchmark scripts** read `runs/local-512/items.json`, which the write
-  stage produces. Run `experiment_local.py --stage writes` first, or point
-  `--run` at an existing run directory.
-
-See `exp/README.md` for the file-by-file table (Korean) and the exact run order.
+`paper/README.md` maps every figure and table to its script and result file.
 
 ## Setup
 
-The upstream repository is **not vendored here**; clone it next to `exp/`:
+The upstream repository is not vendored here; clone it next to `exp/`:
 
 ```bash
 git clone https://github.com/juliemasters/SessionControl.git code
 git -C code checkout e377e42
-cd exp
-python -m venv .venv && . .venv/bin/activate     # Windows: .venv\Scripts\activate
-pip install -r ../code/requirements.txt
 ```
 
-Model weights are not redistributed. Obtain
-`meta-llama/Llama-3.1-8B-Instruct` under its provider's terms and place it under
-`exp/models/`. `download.py` does this for you (gated repo, so `HF_TOKEN` is
-required):
+Build the 512-session bank once (`exp/`), then run the evaluation scripts from
+`paper/scripts/` against `<model>/exp/runs/local-512/`. Model checkpoints are not
+shipped; `run_eval64.py` sets the per-model environment variables.
 
-```bash
-HF_TOKEN=... python download.py
-```
+## Scope and caveats
 
-The benchmark file is not redistributed either. The pin is the **original**
-`longmemeval_s`, not `longmemeval-cleaned` — the cleaned release changes the
-bytes and breaks reproduction:
-
-```bash
-huggingface-cli download xiaowu0162/longmemeval longmemeval_s \
-  --repo-type dataset --local-dir exp/models/longmemeval
-# sha256 08d8dad4be43ee2049a22ff5674eb86725d0ce5ff434cde2627e5e8e7e117894
-```
-
-## Run
-
-From `exp/` (the `cd` above):
-
-```bash
-python prepare_local.py --data models/longmemeval/longmemeval_s \
-  --manifest ../code/config/session_manifest.json --out data/prepared
-python build_extractive.py
-python build_panel.py
-python build_projection.py --corpus data/prepared/distractors.jsonl \
-  --out projection/alphaedit-13-15.pt --layers 13,14,15 --threshold 0.02
-```
-
-Then, with `EXP_MODEL`, `EXP_LAYERS=13,14,15`, `EXP_DTYPE=bf16`, `EXP_SHARD=1`,
-`EXP_CUDA_ORDER=1,0`:
-
-```bash
-python experiment_local.py --out runs/local-512 --stage writes
-python experiment_local.py --out runs/local-512 --stage eval
-python topk_clean.py --out runs/topk_clean_run1.json
-python ttft_bench.py
-python key_overhead.py
-python route_bench.py --out runs/route_sharded.json
-python kv_bench.py --sizes 8,16 --out runs/kv_balanced.json
-```
-
-`EXP_CUDA_ORDER=1,0` maps cuda:0 to the RTX 4070 Ti SUPER and cuda:1 to the
-RTX 5070 Ti. The layer split is 21/11.
-
-`route_bench.py` is the source of the 536 → 51 ms routing numbers and
-`key_overhead.py` of the 0.33 % / 48-query figures. `kv_bench.py` defaults to
-`--sizes 8,16,32`, but N=32 OOMs on 16 GB cards, so the reported run used
-`8,16`.
-
-Both cards are needed for the reported timings. On a single card set
-`EXP_SHARD=0`; 8B in bf16 leaves little activation headroom there, which is why
-the single-GPU routing numbers were not trusted.
-
-## Attribution
-
-See [NOTICE.md](NOTICE.md). Upstream third-party licenses (AlphaEdit, ROME,
-MEMIT, LongMemEval) apply to their respective material.
+- Measurements are local: **bf16**, **2×16 GB layer-sharded**, not the original
+  single-GPU fp32 setup.
+- RAG\* uses a short-answer generation prompt; query embedding and retrieval are
+  outside the latency timer (2.1 ms, < 0.4%).
+- GPT-J-6B has no chat template, so its RAG\* baseline uses a 2,048-token truncated
+  plain-text prompt.
+- Paraphrase numbers are 10-fold leave-one-out: the queried paraphrase is never part
+  of the index that answers it.
+- The experiments excluded from the paper are kept under `legacy/` for provenance and
+  are not referenced above.

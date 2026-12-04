@@ -1,0 +1,417 @@
+{
+ "8": {
+  "delta": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 239.0,
+   "e2e_mean_ms": 409.5,
+   "rep_medians_ms": [
+    238.2,
+    238.0,
+    239.2,
+    241.6,
+    239.8
+   ],
+   "rep_median_mean_ms": 239.4,
+   "rep_median_std_ms": 1.4,
+   "route_median_ms": 42.0,
+   "answer_median_ms": 196.9,
+   "exact": 220,
+   "route": 320
+  },
+  "topk": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 245.8,
+   "e2e_mean_ms": 416.3,
+   "rep_medians_ms": [
+    243.6,
+    244.1,
+    245.2,
+    249.1,
+    246.8
+   ],
+   "rep_median_mean_ms": 245.8,
+   "rep_median_std_ms": 2.2,
+   "route_median_ms": 44.4,
+   "answer_median_ms": 201.2,
+   "exact": 220,
+   "route": 320
+  },
+  "rag": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 1170.5,
+   "e2e_mean_ms": 1134.6,
+   "rep_medians_ms": [
+    1170.4,
+    1169.2,
+    1169.8,
+    1171.0,
+    1171.1
+   ],
+   "rep_median_mean_ms": 1170.3,
+   "rep_median_std_ms": 0.8,
+   "route_median_ms": 0.0,
+   "answer_median_ms": 1170.5,
+   "exact": 260,
+   "route": 320
+  }
+ },
+ "16": {
+  "delta": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 249.7,
+   "e2e_mean_ms": 393.9,
+   "rep_medians_ms": [
+    248.3,
+    249.5,
+    249.8,
+    249.8,
+    249.9
+   ],
+   "rep_median_mean_ms": 249.5,
+   "rep_median_std_ms": 0.7,
+   "route_median_ms": 53.2,
+   "answer_median_ms": 196.3,
+   "exact": 220,
+   "route": 315
+  },
+  "topk": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 246.3,
+   "e2e_mean_ms": 389.6,
+   "rep_medians_ms": [
+    249.9,
+    248.6,
+    245.1,
+    247.2,
+    247.3
+   ],
+   "rep_median_mean_ms": 247.6,
+   "rep_median_std_ms": 1.8,
+   "route_median_ms": 44.8,
+   "answer_median_ms": 202.1,
+   "exact": 220,
+   "route": 315
+  },
+  "rag": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 1170.1,
+   "e2e_mean_ms": 1133.8,
+   "rep_medians_ms": [
+    1172.1,
+    1170.5,
+    1171.1,
+    1168.7,
+    1169.6
+   ],
+   "rep_median_mean_ms": 1170.4,
+   "rep_median_std_ms": 1.3,
+   "route_median_ms": 0.0,
+   "answer_median_ms": 1170.1,
+   "exact": 260,
+   "route": 320
+  }
+ },
+ "32": {
+  "delta": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 271.8,
+   "e2e_mean_ms": 442.6,
+   "rep_medians_ms": [
+    269.8,
+    273.5,
+    271.6,
+    272.0,
+    270.5
+   ],
+   "rep_median_mean_ms": 271.5,
+   "rep_median_std_ms": 1.4,
+   "route_median_ms": 74.9,
+   "answer_median_ms": 196.8,
+   "exact": 220,
+   "route": 320
+  },
+  "topk": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 245.1,
+   "e2e_mean_ms": 416.6,
+   "rep_medians_ms": [
+    245.0,
+    245.6,
+    244.1,
+    244.8,
+    246.4
+   ],
+   "rep_median_mean_ms": 245.2,
+   "rep_median_std_ms": 0.8,
+   "route_median_ms": 44.8,
+   "answer_median_ms": 200.2,
+   "exact": 220,
+   "route": 320
+  },
+  "rag": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 1170.6,
+   "e2e_mean_ms": 1133.1,
+   "rep_medians_ms": [
+    1169.7,
+    1172.8,
+    1169.8,
+    1171.2,
+    1172.5
+   ],
+   "rep_median_mean_ms": 1171.2,
+   "rep_median_std_ms": 1.4,
+   "route_median_ms": 0.0,
+   "answer_median_ms": 1170.6,
+   "exact": 260,
+   "route": 320
+  }
+ },
+ "64": {
+  "delta": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 316.8,
+   "e2e_mean_ms": 491.2,
+   "rep_medians_ms": [
+    316.8,
+    316.5,
+    316.1,
+    317.6,
+    316.7
+   ],
+   "rep_median_mean_ms": 316.8,
+   "rep_median_std_ms": 0.6,
+   "route_median_ms": 118.6,
+   "answer_median_ms": 197.3,
+   "exact": 220,
+   "route": 320
+  },
+  "topk": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 248.7,
+   "e2e_mean_ms": 418.7,
+   "rep_medians_ms": [
+    250.1,
+    249.5,
+    248.6,
+    249.4,
+    245.5
+   ],
+   "rep_median_mean_ms": 248.6,
+   "rep_median_std_ms": 1.8,
+   "route_median_ms": 45.2,
+   "answer_median_ms": 203.3,
+   "exact": 220,
+   "route": 320
+  },
+  "rag": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 1170.6,
+   "e2e_mean_ms": 1133.9,
+   "rep_medians_ms": [
+    1172.1,
+    1168.7,
+    1171.8,
+    1169.9,
+    1170.3
+   ],
+   "rep_median_mean_ms": 1170.5,
+   "rep_median_std_ms": 1.4,
+   "route_median_ms": 0.0,
+   "answer_median_ms": 1170.6,
+   "exact": 260,
+   "route": 320
+  }
+ },
+ "128": {
+  "delta": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 404.3,
+   "e2e_mean_ms": 586.6,
+   "rep_medians_ms": [
+    404.3,
+    402.3,
+    405.5,
+    412.8,
+    404.3
+   ],
+   "rep_median_mean_ms": 405.8,
+   "rep_median_std_ms": 4.1,
+   "route_median_ms": 204.9,
+   "answer_median_ms": 198.0,
+   "exact": 220,
+   "route": 320
+  },
+  "topk": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 273.5,
+   "e2e_mean_ms": 423.3,
+   "rep_medians_ms": [
+    271.7,
+    263.5,
+    275.5,
+    277.1,
+    276.3
+   ],
+   "rep_median_mean_ms": 272.8,
+   "rep_median_std_ms": 5.6,
+   "route_median_ms": 45.9,
+   "answer_median_ms": 221.5,
+   "exact": 220,
+   "route": 320
+  },
+  "rag": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 1167.9,
+   "e2e_mean_ms": 1132.2,
+   "rep_medians_ms": [
+    1167.1,
+    1167.9,
+    1169.8,
+    1169.0,
+    1169.1
+   ],
+   "rep_median_mean_ms": 1168.6,
+   "rep_median_std_ms": 1.1,
+   "route_median_ms": 0.0,
+   "answer_median_ms": 1167.9,
+   "exact": 260,
+   "route": 320
+  }
+ },
+ "256": {
+  "delta": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 601.2,
+   "e2e_mean_ms": 761.3,
+   "rep_medians_ms": [
+    603.9,
+    593.4,
+    603.5,
+    598.8,
+    603.0
+   ],
+   "rep_median_mean_ms": 600.5,
+   "rep_median_std_ms": 4.5,
+   "route_median_ms": 377.0,
+   "answer_median_ms": 218.3,
+   "exact": 220,
+   "route": 320
+  },
+  "topk": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 280.5,
+   "e2e_mean_ms": 429.7,
+   "rep_medians_ms": [
+    280.1,
+    281.3,
+    273.7,
+    281.7,
+    275.7
+   ],
+   "rep_median_mean_ms": 278.5,
+   "rep_median_std_ms": 3.6,
+   "route_median_ms": 47.7,
+   "answer_median_ms": 221.7,
+   "exact": 220,
+   "route": 320
+  },
+  "rag": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 1170.5,
+   "e2e_mean_ms": 1133.1,
+   "rep_medians_ms": [
+    1171.0,
+    1170.4,
+    1168.6,
+    1172.8,
+    1174.0
+   ],
+   "rep_median_mean_ms": 1171.4,
+   "rep_median_std_ms": 2.1,
+   "route_median_ms": 0.0,
+   "answer_median_ms": 1170.5,
+   "exact": 260,
+   "route": 320
+  }
+ },
+ "512": {
+  "delta": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 963.1,
+   "e2e_mean_ms": 1105.7,
+   "rep_medians_ms": [
+    978.2,
+    956.1,
+    976.5,
+    957.2,
+    953.0
+   ],
+   "rep_median_mean_ms": 964.2,
+   "rep_median_std_ms": 12.1,
+   "route_median_ms": 722.3,
+   "answer_median_ms": 226.7,
+   "exact": 220,
+   "route": 315
+  },
+  "topk": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 288.3,
+   "e2e_mean_ms": 418.0,
+   "rep_medians_ms": [
+    300.1,
+    287.4,
+    292.4,
+    287.1,
+    286.1
+   ],
+   "rep_median_mean_ms": 290.6,
+   "rep_median_std_ms": 5.8,
+   "route_median_ms": 52.2,
+   "answer_median_ms": 228.0,
+   "exact": 220,
+   "route": 315
+  },
+  "rag": {
+   "n_trials": 320,
+   "repeats": 5,
+   "e2e_median_ms": 1168.5,
+   "e2e_mean_ms": 1132.3,
+   "rep_medians_ms": [
+    1166.9,
+    1171.1,
+    1169.6,
+    1173.9,
+    1166.0
+   ],
+   "rep_median_mean_ms": 1169.5,
+   "rep_median_std_ms": 3.2,
+   "route_median_ms": 0.0,
+   "answer_median_ms": 1168.5,
+   "exact": 260,
+   "route": 320
+  }
+ },
+ "sweep_repeats": 5,
+ "rag_repeats": 5
+}
